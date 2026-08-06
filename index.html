@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crusher Analysis Calculator - Professional Lab Tool</title>
+    <style>
+        :root {
+            --primary: #1f4e78;
+            --secondary: #2f5597;
+            --accent: #5cb85c;
+            --danger: #d9534f;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --border-color: #d9d9d9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        header p {
+            margin: 10px 0 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .main-container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .instructions {
+            background: #eef2f7;
+            border-left: 5px solid var(--secondary);
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border-radius: 0 8px 8px 0;
+            font-size: 14px;
+        }
+
+        .instructions h3 {
+            margin: 0 0 8px;
+            color: var(--primary);
+        }
+
+        .instructions ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: var(--secondary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .main-header {
+            background-color: var(--primary);
+            font-size: 16px;
+        }
+
+        input[type="number"] {
+            width: 85%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 6px rgba(47,85,151,0.3);
+        }
+
+        .readonly-cell {
+            background-color: #fafbfc;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-clear {
+            background-color: var(--danger);
+        }
+
+        .btn-clear:hover {
+            background-color: #c9302c;
+        }
+
+        .btn-export {
+            background-color: var(--accent);
+        }
+
+        .btn-export:hover {
+            background-color: #4cae4c;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+            color: #666;
+            border-top: 1px solid #ddd;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 24px;
+            }
+            .card {
+                padding: 15px;
+            }
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            .btn-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Crusher Lab Analysis Portal</h1>
+    <p>Professional Web-Based Calculator for &lt; 2mm Material Testing &amp; Reporting</p>
+</header>
+
+<div class="main-container">
+    <div class="card">
+        <div class="instructions">
+            <h3>Instructions:</h3>
+            <ul>
+                <li>Enter values for <strong>Cleanliness</strong> and <strong>+ 2mm not passed</strong> across rows.</li>
+                <li>Outputs for <strong>- 2mm Passed</strong> and <strong>%age Passed</strong> update automatically.</li>
+                <li>Data persists locally in your browser automatically—safe from page refreshes.</li>
+                <li>Use <strong>Export to TXT</strong> to download your report file or <strong>Clear All Data</strong> to reset entries.</li>
+            </ul>
+        </div>
+
+        <div class="table-wrapper">
+            <table id="calcTable">
+                <thead>
+                    <tr>
+                        <th colspan="1" class="main-header">Splitting by Mechanical Divider to Obtain 700 gm</th>
+                        <th colspan="3" class="main-header">Crusher &lt; 2mm</th>
+                    </tr>
+                    <tr>
+                        <th>Cleanliness</th>
+                        <th>+ 2mm not passed</th>
+                        <th>- 2mm Passed</th>
+                        <th>%age Passed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Generated via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="btn-container">
+            <button class="btn btn-export" onclick="exportToTXT()">Export to TXT</button>
+            <button class="btn btn-clear" onclick="clearData()">Clear All Data</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 Crusher Analysis Suite. All rights reserved. Works completely offline.
+</footer>
+
+<script>
+    const rowCount = 15;
+    const tbody = document.querySelector('#calcTable tbody');
+
+    // Build table rows dynamically
+    for (let i = 0; i < rowCount; i++) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><input type="number" step="any" class="cleanliness" data-row="${i}" oninput="handleInput(this)"></td>
+            <td><input type="number" step="any" class="not-passed" data-row="${i}" oninput="handleInput(this)"></td>
+            <td class="readonly-cell passed" data-row="${i}">-</td>
+            <td class="readonly-cell percentage" data-row="${i}">-</td>
+        `;
+        tbody.appendChild(tr);
+    }
+
+    // Load data from localStorage on load
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedData = JSON.parse(localStorage.getItem('crusher_website_data') || '{}');
+        const rows = tbody.querySelectorAll('tr');
+
+        rows.forEach((row, i) => {
+            const cleanlinessInput = row.querySelector('.cleanliness');
+            const notPassedInput = row.querySelector('.not-passed');
+
+            if (savedData[i]) {
+                if (savedData[i].cleanliness !== undefined) {
+                    cleanlinessInput.value = savedData[i].cleanliness;
+                }
+                if (savedData[i].notPassed !== undefined) {
+                    notPassedInput.value = savedData[i].notPassed;
+                }
+                calculateRow(row);
+            }
+        });
+    });
+
+    function handleInput(element) {
+        calculateRow(element.closest('tr'));
+        saveDataToLocalStorage();
+    }
+
+    function calculateRow(row) {
+        const cleanlinessInput = row.querySelector('.cleanliness');
+        const notPassedInput = row.querySelector('.not-passed');
+        const passedCell = row.querySelector('.passed');
+        const percentageCell = row.querySelector('.percentage');
+
+        const cleanliness = parseFloat(cleanlinessInput.value);
+        const notPassed = parseFloat(notPassedInput.value);
+
+        if (!isNaN(cleanliness) && !isNaN(notPassed)) {
+            const passed = cleanliness - notPassed;
+            passedCell.textContent = parseFloat(passed.toFixed(2));
+
+            if (cleanliness !== 0) {
+                let percentage = (passed / cleanliness) * 100;
+                let truncatedPercentage = Math.floor(percentage * 100) / 100;
+                percentageCell.textContent = truncatedPercentage + '%';
+            } else {
+                percentageCell.textContent = '0%';
+            }
+        } else {
+            passedCell.textContent = '-';
+            percentageCell.textContent = '-';
+        }
+    }
+
+    function saveDataToLocalStorage() {
+        const rows = tbody.querySelectorAll('tr');
+        const dataToSave = {};
+
+        rows.forEach((row, i) => {
+            const cleanliness = row.querySelector('.cleanliness').value;
+            const notPassed = row.querySelector('.not-passed').value;
+
+            if (cleanliness !== '' || notPassed !== '') {
+                dataToSave[i] = {
+                    cleanliness: cleanliness,
+                    notPassed: notPassed
+                };
+            }
+        });
+
+        localStorage.setItem('crusher_website_data', JSON.stringify(dataToSave));
+    }
+
+    function clearData() {
+        if (confirm('Are you sure you want to clear all data?')) {
+            localStorage.removeItem('crusher_website_data');
+
+            const inputs = document.querySelectorAll('input[type="number"]');
+            inputs.forEach(input => input.value = '');
+            
+            const passedCells = document.querySelectorAll('.passed');
+            const percentageCells = document.querySelectorAll('.percentage');
+            
+            passedCells.forEach(cell => cell.textContent = '-');
+            percentageCells.forEach(cell => cell.textContent = '-');
+        }
+    }
+
+    function exportToTXT() {
+        const rows = tbody.querySelectorAll('tr');
+        let txtContent = "=== CRUSHER < 2MM LAB ANALYSIS REPORT ===\n\n";
+        let hasData = false;
+
+        rows.forEach((row, i) => {
+            const cleanliness = row.querySelector('.cleanliness').value;
+            const notPassed = row.querySelector('.not-passed').value;
+            const passed = row.querySelector('.passed').textContent;
+            const percentage = row.querySelector('.percentage').textContent;
+
+            if (cleanliness !== '' || notPassed !== '') {
+                hasData = true;
+                txtContent += `Row ${i + 1}:\n`;
+                txtContent += `  Cleanliness: ${cleanliness}\n`;
+                txtContent += `  + 2mm not passed: ${notPassed}\n`;
+                txtContent += `  - 2mm Passed: ${passed}\n`;
+                txtContent += `  %age Passed: ${percentage}\n\n`;
+            }
+        });
+
+        if (!hasData) {
+            alert("No data to export!");
+            return;
+        }
+
+        const blob = new Blob([txtContent], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Crusher_Lab_Report.txt';
+        
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        
+        URL.revokeObjectURL(url);
+    }
+</script>
+
+</body>
+</html>
